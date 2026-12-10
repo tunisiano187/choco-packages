@@ -19,7 +19,7 @@ function global:au_AfterUpdate($Package) {
 }
 
 function global:au_GetLatest {
-	$page=Invoke-WebRequest -uri "https://pngquant.org/"
+	$page=Invoke-WebRequest -uri "https://pngquant.org/" -UseBasicParsing
 	$r = [regex]"\(v(.*)\)"
 	$match = $r.match($page.content)
 	$version = $match.groups[1].value
